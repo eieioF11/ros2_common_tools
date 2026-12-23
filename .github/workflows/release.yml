@@ -1,0 +1,30 @@
+name: Release .deb
+
+on: push
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - id: build
+        uses: eieioF11/deb-build@amd64
+        with:
+          distro: jazzy
+          skip_tests: true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deb-jazzy
+          path: ${{ steps.build.outputs.archives }}/*.deb
+
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: ${{ steps.build.outputs.archives }}/*.deb
