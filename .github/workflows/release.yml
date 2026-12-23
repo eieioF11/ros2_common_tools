@@ -17,7 +17,7 @@ jobs:
         uses: eieioF11/deb-build@amd64
         with:
           distro: jazzy
-          skip_tests: true
+          skip_tests: false
 
       - uses: actions/upload-artifact@v4
         with:
