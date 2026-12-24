@@ -1,5 +1,7 @@
 # ros2_common_tools
 
+[![workflow](https://github.com/eieioF11/ros2_common_tools/actions/workflows/release.yml/badge.svg)](https://github.com/eieioF11/ros2_common_tools/actions/workflows/release.yml)
+
 Tools, libraries, etc. for ros2.
 Tested on Ubuntu 24.04,ros2 jazzy.
 
